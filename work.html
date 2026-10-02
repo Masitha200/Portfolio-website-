@@ -247,35 +247,71 @@
         <!-- Tool 1: Scientific Calculator -->
         <div class="card p-6 border-t-4 shadow-lg flex flex-col h-full" style="border-top-color: var(--accent);">
           <div class="flex items-center justify-between mb-4 flex-shrink-0">
-             <h3 class="font-display text-xl font-bold">Calculator</h3>
-             <i class="fas fa-calculator text-[var(--accent)]"></i>
+            <h3 class="font-display text-xl font-bold">Calculator</h3>
+            <i class="fas fa-calculator text-[var(--accent)]"></i>
           </div>
           <div class="flex flex-col flex-1 justify-between gap-4">
             <div class="bg-black/20 p-3 rounded-xl border flex-shrink-0" style="border-color: var(--border);">
-              <input type="text" id="calc-display" class="w-full bg-transparent text-right text-3xl tracking-widest font-mono outline-none min-w-0" style="color: var(--fg); text-shadow: 0 0 10px rgba(0,0,0,0.5);" readonly value="0">
+              <input type="text" id="calc-display"
+                class="w-full bg-transparent text-right text-3xl tracking-widest font-mono outline-none min-w-0"
+                style="color: var(--fg); text-shadow: 0 0 10px rgba(0,0,0,0.5);" readonly value="0">
             </div>
             <div class="grid grid-cols-4 gap-2 flex-1">
-              <button onclick="calcClear()" class="p-2 rounded-lg border transition-colors font-mono font-bold hover:opacity-80" style="border-color: #ef4444; color: #ef4444; background: rgba(239, 68, 68, 0.1);">C</button>
-              <button onclick="calcOp('/')" class="p-2 rounded-lg border transition-colors font-mono font-bold shadow-sm" style="border-color: var(--border); color: var(--accent); background: var(--bg-nav);">/</button>
-              <button onclick="calcOp('*')" class="p-2 rounded-lg border transition-colors font-mono font-bold shadow-sm" style="border-color: var(--border); color: var(--accent); background: var(--bg-nav);">*</button>
-              <button onclick="calcOp('-')" class="p-2 rounded-lg border transition-colors font-mono font-bold shadow-sm" style="border-color: var(--border); color: var(--accent); background: var(--bg-nav);">-</button>
-              
-              <button onclick="calcNum('7')" class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm" style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">7</button>
-              <button onclick="calcNum('8')" class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm" style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">8</button>
-              <button onclick="calcNum('9')" class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm" style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">9</button>
-              <button onclick="calcOp('+')" class="p-2 rounded-lg border transition-colors row-span-2 font-mono font-bold h-full shadow-sm" style="border-color: var(--border); color: var(--accent); background: var(--bg-nav);">+</button>
-              
-              <button onclick="calcNum('4')" class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm" style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">4</button>
-              <button onclick="calcNum('5')" class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm" style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">5</button>
-              <button onclick="calcNum('6')" class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm" style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">6</button>
-              
-              <button onclick="calcNum('1')" class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm" style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">1</button>
-              <button onclick="calcNum('2')" class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm" style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">2</button>
-              <button onclick="calcNum('3')" class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm" style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">3</button>
-              <button onclick="calcEq()" class="p-2 rounded-lg border transition-colors row-span-2 font-mono font-bold h-full opacity-90 hover:opacity-100 shadow-md" style="background: var(--accent); color: white; border-color: var(--accent);">=</button>
-              
-              <button onclick="calcNum('0')" class="p-2 rounded-lg border transition-colors col-span-2 font-mono hover:bg-[var(--border)] shadow-sm" style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">0</button>
-              <button onclick="calcNum('.')" class="p-2 rounded-lg border transition-colors font-mono font-bold hover:bg-[var(--border)] shadow-sm" style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">.</button>
+              <button onclick="calcClear()"
+                class="p-2 rounded-lg border transition-colors font-mono font-bold hover:opacity-80"
+                style="border-color: #ef4444; color: #ef4444; background: rgba(239, 68, 68, 0.1);">C</button>
+              <button onclick="calcOp('/')"
+                class="p-2 rounded-lg border transition-colors font-mono font-bold shadow-sm"
+                style="border-color: var(--border); color: var(--accent); background: var(--bg-nav);">/</button>
+              <button onclick="calcOp('*')"
+                class="p-2 rounded-lg border transition-colors font-mono font-bold shadow-sm"
+                style="border-color: var(--border); color: var(--accent); background: var(--bg-nav);">*</button>
+              <button onclick="calcOp('-')"
+                class="p-2 rounded-lg border transition-colors font-mono font-bold shadow-sm"
+                style="border-color: var(--border); color: var(--accent); background: var(--bg-nav);">-</button>
+
+              <button onclick="calcNum('7')"
+                class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm"
+                style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">7</button>
+              <button onclick="calcNum('8')"
+                class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm"
+                style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">8</button>
+              <button onclick="calcNum('9')"
+                class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm"
+                style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">9</button>
+              <button onclick="calcOp('+')"
+                class="p-2 rounded-lg border transition-colors row-span-2 font-mono font-bold h-full shadow-sm"
+                style="border-color: var(--border); color: var(--accent); background: var(--bg-nav);">+</button>
+
+              <button onclick="calcNum('4')"
+                class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm"
+                style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">4</button>
+              <button onclick="calcNum('5')"
+                class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm"
+                style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">5</button>
+              <button onclick="calcNum('6')"
+                class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm"
+                style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">6</button>
+
+              <button onclick="calcNum('1')"
+                class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm"
+                style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">1</button>
+              <button onclick="calcNum('2')"
+                class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm"
+                style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">2</button>
+              <button onclick="calcNum('3')"
+                class="p-2 rounded-lg border transition-colors font-mono hover:bg-[var(--border)] shadow-sm"
+                style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">3</button>
+              <button onclick="calcEq()"
+                class="p-2 rounded-lg border transition-colors row-span-2 font-mono font-bold h-full opacity-90 hover:opacity-100 shadow-md"
+                style="background: var(--accent); color: white; border-color: var(--accent);">=</button>
+
+              <button onclick="calcNum('0')"
+                class="p-2 rounded-lg border transition-colors col-span-2 font-mono hover:bg-[var(--border)] shadow-sm"
+                style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">0</button>
+              <button onclick="calcNum('.')"
+                class="p-2 rounded-lg border transition-colors font-mono font-bold hover:bg-[var(--border)] shadow-sm"
+                style="border-color: var(--border); color: var(--fg); background: var(--bg-nav);">.</button>
             </div>
           </div>
         </div>
@@ -283,21 +319,32 @@
         <!-- Tool 2: BMI Calculator -->
         <div class="card p-6 border-t-4 shadow-lg flex flex-col h-full" style="border-top-color: var(--accent);">
           <div class="flex items-center justify-between mb-4 flex-shrink-0">
-             <h3 class="font-display text-xl font-bold">BMI Calculator</h3>
-             <i class="fas fa-weight-scale text-[var(--accent)]"></i>
+            <h3 class="font-display text-xl font-bold">BMI Calculator</h3>
+            <i class="fas fa-weight-scale text-[var(--accent)]"></i>
           </div>
           <div class="flex flex-col gap-4 flex-1">
             <div class="flex-shrink-0">
-              <label class="text-sm mb-1 block font-medium" style="color: var(--muted);"><i class="fas fa-dumbbell mr-1"></i> Weight (kg)</label>
-              <input type="number" id="bmi-weight" class="w-full bg-black/20 border rounded-lg px-4 py-3 outline-none min-w-0" style="border-color: var(--border); color: var(--fg); box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);" placeholder="e.g. 70">
+              <label class="text-sm mb-1 block font-medium" style="color: var(--muted);"><i
+                  class="fas fa-dumbbell mr-1"></i> Weight (kg)</label>
+              <input type="number" id="bmi-weight"
+                class="w-full bg-black/20 border rounded-lg px-4 py-3 outline-none min-w-0"
+                style="border-color: var(--border); color: var(--fg); box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);"
+                placeholder="e.g. 70">
             </div>
             <div class="flex-shrink-0">
-              <label class="text-sm mb-1 block font-medium" style="color: var(--muted);"><i class="fas fa-text-height mr-1"></i> Height (cm)</label>
-              <input type="number" id="bmi-height" class="w-full bg-black/20 border rounded-lg px-4 py-3 outline-none min-w-0" style="border-color: var(--border); color: var(--fg); box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);" placeholder="e.g. 175">
+              <label class="text-sm mb-1 block font-medium" style="color: var(--muted);"><i
+                  class="fas fa-text-height mr-1"></i> Height (cm)</label>
+              <input type="number" id="bmi-height"
+                class="w-full bg-black/20 border rounded-lg px-4 py-3 outline-none min-w-0"
+                style="border-color: var(--border); color: var(--fg); box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);"
+                placeholder="e.g. 175">
             </div>
             <div class="mt-auto flex-shrink-0">
-              <button onclick="calculateBMI()" class="btn-primary w-full justify-center border-none py-3 shadow-md">Calculate BMI</button>
-              <div id="bmi-result" class="mt-4 text-center font-mono text-lg hidden p-4 rounded-lg bg-black/20 border transition-all" style="border-color: var(--border);"></div>
+              <button onclick="calculateBMI()"
+                class="btn-primary w-full justify-center border-none py-3 shadow-md">Calculate BMI</button>
+              <div id="bmi-result"
+                class="mt-4 text-center font-mono text-lg hidden p-4 rounded-lg bg-black/20 border transition-all"
+                style="border-color: var(--border);"></div>
             </div>
           </div>
         </div>
@@ -305,157 +352,689 @@
         <!-- Tool 3: Tip Calculator -->
         <div class="card p-6 border-t-4 shadow-lg flex flex-col h-full" style="border-top-color: var(--accent);">
           <div class="flex items-center justify-between mb-4 flex-shrink-0">
-             <h3 class="font-display text-xl font-bold">Tip Calculator</h3>
-             <i class="fas fa-coins text-[var(--accent)]"></i>
+            <h3 class="font-display text-xl font-bold">Tip Calculator</h3>
+            <i class="fas fa-coins text-[var(--accent)]"></i>
           </div>
           <div class="flex flex-col gap-4 flex-1">
             <div class="flex-shrink-0">
-              <label class="text-sm mb-1 block font-medium" style="color: var(--muted);"><i class="fas fa-file-invoice-dollar mr-1"></i> Bill Amount ($)</label>
-              <input type="number" id="tip-amount" class="w-full bg-black/20 border rounded-lg px-4 py-3 outline-none min-w-0" style="border-color: var(--border); color: var(--fg); box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);" placeholder="0.00">
+              <label class="text-sm mb-1 block font-medium" style="color: var(--muted);"><i
+                  class="fas fa-file-invoice-dollar mr-1"></i> Bill Amount ($)</label>
+              <input type="number" id="tip-amount"
+                class="w-full bg-black/20 border rounded-lg px-4 py-3 outline-none min-w-0"
+                style="border-color: var(--border); color: var(--fg); box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);"
+                placeholder="0.00">
             </div>
             <div class="flex-shrink-0">
               <label class="text-sm mb-1 block font-medium flex justify-between" style="color: var(--muted);">
-                <span><i class="fas fa-percent mr-1"></i> Tip % (<span id="tip-percent-val" class="font-bold text-[var(--accent)]">15%</span>)</span>
+                <span><i class="fas fa-percent mr-1"></i> Tip % (<span id="tip-percent-val"
+                    class="font-bold text-[var(--accent)]">15%</span>)</span>
               </label>
-              <input type="range" id="tip-percent" min="0" max="30" value="15" class="w-full mt-3 h-2 bg-[var(--border)] rounded-lg appearance-none cursor-pointer" oninput="document.getElementById('tip-percent-val').innerText = this.value + '%'">
+              <input type="range" id="tip-percent" min="0" max="30" value="15"
+                class="w-full mt-3 h-2 bg-[var(--border)] rounded-lg appearance-none cursor-pointer"
+                oninput="document.getElementById('tip-percent-val').innerText = this.value + '%'">
             </div>
             <div class="flex-shrink-0">
-              <label class="text-sm mb-1 block font-medium" style="color: var(--muted);"><i class="fas fa-users mr-1"></i> People</label>
-              <input type="number" id="tip-people" class="w-full bg-black/20 border rounded-lg px-4 py-3 outline-none min-w-0" style="border-color: var(--border); color: var(--fg); box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);" value="1" min="1">
+              <label class="text-sm mb-1 block font-medium" style="color: var(--muted);"><i
+                  class="fas fa-users mr-1"></i> People</label>
+              <input type="number" id="tip-people"
+                class="w-full bg-black/20 border rounded-lg px-4 py-3 outline-none min-w-0"
+                style="border-color: var(--border); color: var(--fg); box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);"
+                value="1" min="1">
             </div>
             <div class="mt-auto flex-shrink-0">
-              <button onclick="calculateTip()" class="btn-primary w-full justify-center border-none py-3 shadow-md">Calculate</button>
-              <div id="tip-result" class="mt-2 text-center font-mono text-sm hidden p-4 rounded-lg bg-black/20 border transition-all" style="border-color: var(--border);"></div>
+              <button onclick="calculateTip()"
+                class="btn-primary w-full justify-center border-none py-3 shadow-md">Calculate</button>
+              <div id="tip-result"
+                class="mt-2 text-center font-mono text-sm hidden p-4 rounded-lg bg-black/20 border transition-all"
+                style="border-color: var(--border);"></div>
             </div>
           </div>
         </div>
 
         <!-- Tool 4: Password Generator -->
-        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full" style="border-top-color: #8b5cf6;">
-          <div class="absolute inset-0 bg-gradient-to-br from-[#8b5cf6]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #8b5cf6;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#8b5cf6]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
           <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
-             <h3 class="font-display text-xl font-bold">Secure Pass Gen</h3>
-             <i class="fas fa-key text-[#8b5cf6]"></i>
+            <h3 class="font-display text-xl font-bold">Secure Pass Gen</h3>
+            <i class="fas fa-key text-[#8b5cf6]"></i>
           </div>
           <div class="flex flex-col gap-4 relative z-10 flex-1">
-            <div class="bg-black/40 p-3 rounded-xl border flex items-center justify-between flex-shrink-0" style="border-color: var(--border);">
-              <input type="text" id="pass-display" class="w-full bg-transparent font-mono outline-none text-[#8b5cf6] font-bold tracking-wider truncate" readonly value="Click Generate">
-              <button onclick="copyPass()" class="text-[var(--muted)] hover:text-[var(--fg)] transition-colors shrink-0" title="Copy to clipboard"><i class="fas fa-copy"></i></button>
+            <div class="bg-black/40 p-3 rounded-xl border flex items-center justify-between flex-shrink-0"
+              style="border-color: var(--border);">
+              <input type="text" id="pass-display"
+                class="w-full bg-transparent font-mono outline-none text-[#8b5cf6] font-bold tracking-wider truncate"
+                readonly value="Click Generate">
+              <button onclick="copyPass()" class="text-[var(--muted)] hover:text-[var(--fg)] transition-colors shrink-0"
+                title="Copy to clipboard"><i class="fas fa-copy"></i></button>
             </div>
             <div class="flex-shrink-0">
-              <label class="text-sm mb-1 block font-medium flex justify-between" style="color: var(--muted);"><span>Length</span> <span id="pass-len-val" class="font-bold text-[#8b5cf6]">12</span></label>
-              <input type="range" id="pass-len" min="8" max="32" value="12" class="w-full mt-2 h-2 rounded-lg appearance-none cursor-pointer" style="background: var(--border);" oninput="document.getElementById('pass-len-val').innerText = this.value">
+              <label class="text-sm mb-1 block font-medium flex justify-between"
+                style="color: var(--muted);"><span>Length</span> <span id="pass-len-val"
+                  class="font-bold text-[#8b5cf6]">12</span></label>
+              <input type="range" id="pass-len" min="8" max="32" value="12"
+                class="w-full mt-2 h-2 rounded-lg appearance-none cursor-pointer" style="background: var(--border);"
+                oninput="document.getElementById('pass-len-val').innerText = this.value">
             </div>
             <div class="mt-auto flex-shrink-0 mt-4">
-              <button onclick="generatePassword()" class="w-full justify-center py-3 shadow-lg font-bold rounded-lg transition-all hover:-translate-y-1" style="background: #8b5cf6; color: white;">Generate Password</button>
+              <button onclick="generatePassword()"
+                class="w-full justify-center py-3 shadow-lg font-bold rounded-lg transition-all hover:-translate-y-1"
+                style="background: #8b5cf6; color: white;">Generate Password</button>
             </div>
           </div>
         </div>
 
         <!-- Tool 5: Color Extractor -->
-        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full" style="border-top-color: #ec4899;">
-          <div class="absolute inset-0 bg-gradient-to-br from-[#ec4899]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #ec4899;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#ec4899]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
           <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
-             <h3 class="font-display text-xl font-bold">Palette Studio</h3>
-             <i class="fas fa-palette text-[#ec4899]"></i>
+            <h3 class="font-display text-xl font-bold">Palette Studio</h3>
+            <i class="fas fa-palette text-[#ec4899]"></i>
           </div>
           <div class="flex flex-col gap-4 relative z-10 flex-1">
-            <div class="flex gap-1 h-[80px] rounded-xl overflow-hidden shadow-inner border flex-shrink-0 w-full" id="color-palette" style="border-color: var(--border);">
-              <div class="flex-1 bg-[#ffbe0b] cursor-pointer transition-transform hover:scale-110" title="Copy #ffbe0b" onclick="navigator.clipboard.writeText('#ffbe0b')"></div>
-              <div class="flex-1 bg-[#fb5607] cursor-pointer transition-transform hover:scale-110" title="Copy #fb5607" onclick="navigator.clipboard.writeText('#fb5607')"></div>
-              <div class="flex-1 bg-[#ff006e] cursor-pointer transition-transform hover:scale-110" title="Copy #ff006e" onclick="navigator.clipboard.writeText('#ff006e')"></div>
-              <div class="flex-1 bg-[#8338ec] cursor-pointer transition-transform hover:scale-110" title="Copy #8338ec" onclick="navigator.clipboard.writeText('#8338ec')"></div>
-              <div class="flex-1 bg-[#3a86ff] cursor-pointer transition-transform hover:scale-110" title="Copy #3a86ff" onclick="navigator.clipboard.writeText('#3a86ff')"></div>
+            <div class="flex gap-1 h-[80px] rounded-xl overflow-hidden shadow-inner border flex-shrink-0 w-full"
+              id="color-palette" style="border-color: var(--border);">
+              <div class="flex-1 bg-[#ffbe0b] cursor-pointer transition-transform hover:scale-110" title="Copy #ffbe0b"
+                onclick="navigator.clipboard.writeText('#ffbe0b')"></div>
+              <div class="flex-1 bg-[#fb5607] cursor-pointer transition-transform hover:scale-110" title="Copy #fb5607"
+                onclick="navigator.clipboard.writeText('#fb5607')"></div>
+              <div class="flex-1 bg-[#ff006e] cursor-pointer transition-transform hover:scale-110" title="Copy #ff006e"
+                onclick="navigator.clipboard.writeText('#ff006e')"></div>
+              <div class="flex-1 bg-[#8338ec] cursor-pointer transition-transform hover:scale-110" title="Copy #8338ec"
+                onclick="navigator.clipboard.writeText('#8338ec')"></div>
+              <div class="flex-1 bg-[#3a86ff] cursor-pointer transition-transform hover:scale-110" title="Copy #3a86ff"
+                onclick="navigator.clipboard.writeText('#3a86ff')"></div>
             </div>
-            <div id="hex-codes" class="text-center font-mono text-xs tracking-widest break-words mt-1 select-all" style="color: var(--muted);">#ffbe0b #fb5607 #ff006e #8338ec #3a86ff</div>
-            
+            <div id="hex-codes" class="text-center font-mono text-xs tracking-widest break-words mt-1 select-all"
+              style="color: var(--muted);">#ffbe0b #fb5607 #ff006e #8338ec #3a86ff</div>
+
             <div class="mt-auto flex-shrink-0 pt-2">
-              <button onclick="generatePalette()" class="w-full justify-center py-3 shadow-lg font-bold rounded-lg transition-all hover:-translate-y-1" style="background: #ec4899; color: white;">Generate Random</button>
+              <button onclick="generatePalette()"
+                class="w-full justify-center py-3 shadow-lg font-bold rounded-lg transition-all hover:-translate-y-1"
+                style="background: #ec4899; color: white;">Generate Random</button>
             </div>
           </div>
         </div>
 
         <!-- Tool 6: Pomodoro Focus -->
-        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full" style="border-top-color: #10b981;">
-          <div class="absolute inset-0 bg-gradient-to-br from-[#10b981]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #10b981;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#10b981]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
           <div class="flex items-center justify-between mb-2 relative z-10 flex-shrink-0">
-             <h3 class="font-display text-xl font-bold">Focus Timer</h3>
-             <i class="fas fa-stopwatch text-[#10b981]"></i>
+            <h3 class="font-display text-xl font-bold">Focus Timer</h3>
+            <i class="fas fa-stopwatch text-[#10b981]"></i>
           </div>
           <div class="flex flex-col items-center justify-between gap-4 relative z-10 pt-2 flex-1 w-full">
             <div class="flex-1 flex items-center justify-center w-full">
-              <div class="relative w-32 h-32 lg:w-40 lg:h-40 rounded-full border-4 flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all" id="pomo-ring" style="border-color: #10b981; background: rgba(16,185,129,0.05);">
+              <div
+                class="relative w-32 h-32 lg:w-40 lg:h-40 rounded-full border-4 flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all"
+                id="pomo-ring" style="border-color: #10b981; background: rgba(16,185,129,0.05);">
                 <span id="pomo-time" class="text-4xl font-display font-bold text-[var(--fg)]">25:00</span>
               </div>
             </div>
             <div class="flex gap-4 w-full mt-auto flex-shrink-0 pt-4">
-              <button onclick="startPomodoro()" id="btn-pomo-start" class="flex-1 py-3 rounded-lg font-bold transition-all shadow-md hover:-translate-y-1" style="background: #10b981; color: white;">Start</button>
-              <button onclick="resetPomodoro()" class="flex-1 py-3 rounded-lg font-bold transition-all border shadow-sm hover:-translate-y-1 hover:bg-[var(--border)]" style="border-color: var(--border); color: var(--fg); background: var(--bg-elevated);">Reset</button>
+              <button onclick="startPomodoro()" id="btn-pomo-start"
+                class="flex-1 py-3 rounded-lg font-bold transition-all shadow-md hover:-translate-y-1"
+                style="background: #10b981; color: white;">Start</button>
+              <button onclick="resetPomodoro()"
+                class="flex-1 py-3 rounded-lg font-bold transition-all border shadow-sm hover:-translate-y-1 hover:bg-[var(--border)]"
+                style="border-color: var(--border); color: var(--fg); background: var(--bg-elevated);">Reset</button>
             </div>
           </div>
         </div>
-        
+
         <!-- Tool 7: QR Code Generator -->
-        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full" style="border-top-color: #3b82f6;">
-          <div class="absolute inset-0 bg-gradient-to-br from-[#3b82f6]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #3b82f6;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#3b82f6]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
           <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
-             <h3 class="font-display text-xl font-bold">QR Generator</h3>
-             <i class="fas fa-qrcode text-[#3b82f6]"></i>
+            <h3 class="font-display text-xl font-bold">QR Generator</h3>
+            <i class="fas fa-qrcode text-[#3b82f6]"></i>
           </div>
           <div class="flex flex-col gap-4 relative z-10 flex-1 w-full">
-            <div class="flex-1 flex flex-col items-center justify-center border-2 border-dashed rounded-xl p-4 transition-colors bg-black/10" style="border-color: var(--border);" id="qr-container">
-               <i class="fas fa-qrcode text-4xl text-[var(--muted)] opacity-50 mb-2"></i>
-               <span class="text-xs text-[var(--muted)] text-center">Your QR code will appear here</span>
+            <div
+              class="flex-1 flex flex-col items-center justify-center border-2 border-dashed rounded-xl p-4 transition-colors bg-black/10"
+              style="border-color: var(--border);" id="qr-container">
+              <i class="fas fa-qrcode text-4xl text-[var(--muted)] opacity-50 mb-2"></i>
+              <span class="text-xs text-[var(--muted)] text-center">Your QR code will appear here</span>
             </div>
             <div class="flex-shrink-0">
-              <input type="text" id="qr-input" class="w-full bg-black/20 border rounded-lg px-4 py-3 outline-none min-w-0" style="border-color: var(--border); color: var(--fg);" placeholder="Enter text or URL">
+              <input type="text" id="qr-input"
+                class="w-full bg-black/20 border rounded-lg px-4 py-3 outline-none min-w-0"
+                style="border-color: var(--border); color: var(--fg);" placeholder="Enter text or URL">
             </div>
             <div class="mt-auto flex-shrink-0 pt-2">
-              <button onclick="generateQR()" class="w-full justify-center py-3 shadow-lg font-bold rounded-lg transition-all hover:-translate-y-1" style="background: #3b82f6; color: white;">Create QR Code</button>
+              <button onclick="generateQR()"
+                class="w-full justify-center py-3 shadow-lg font-bold rounded-lg transition-all hover:-translate-y-1"
+                style="background: #3b82f6; color: white;">Create QR Code</button>
             </div>
           </div>
         </div>
 
         <!-- Tool 8: Text-to-Speech -->
-        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full" style="border-top-color: #f59e0b;">
-          <div class="absolute inset-0 bg-gradient-to-br from-[#f59e0b]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #f59e0b;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#f59e0b]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
           <div class="flex items-center justify-between mb-2 relative z-10 flex-shrink-0">
-             <h3 class="font-display text-xl font-bold">Voice Reader</h3>
-             <i class="fas fa-microphone-lines text-[#f59e0b]"></i>
+            <h3 class="font-display text-xl font-bold">Voice Reader</h3>
+            <i class="fas fa-microphone-lines text-[#f59e0b]"></i>
           </div>
           <div class="flex flex-col gap-4 relative z-10 flex-1 w-full pt-2">
             <div class="flex-1">
-              <textarea id="tts-input" class="w-full h-full min-h-[120px] bg-black/20 border rounded-lg px-4 py-3 outline-none resize-none" style="border-color: var(--border); color: var(--fg);" placeholder="Enter text to speak out loud..."></textarea>
+              <textarea id="tts-input"
+                class="w-full h-full min-h-[120px] bg-black/20 border rounded-lg px-4 py-3 outline-none resize-none"
+                style="border-color: var(--border); color: var(--fg);"
+                placeholder="Enter text to speak out loud..."></textarea>
             </div>
             <div class="flex gap-4 w-full mt-auto flex-shrink-0 pt-2">
-              <button onclick="playTTS()" id="btn-tts" class="flex-1 py-3 rounded-lg font-bold transition-all shadow-md hover:-translate-y-1" style="background: #f59e0b; color: white;">Speak</button>
-              <button onclick="stopTTS()" class="w-14 py-3 rounded-lg font-bold transition-all border shadow-sm hover:bg-[var(--border)] flex items-center justify-center" style="border-color: var(--border); color: var(--fg); background: var(--bg-elevated);"><i class="fas fa-stop"></i></button>
+              <button onclick="playTTS()" id="btn-tts"
+                class="flex-1 py-3 rounded-lg font-bold transition-all shadow-md hover:-translate-y-1"
+                style="background: #f59e0b; color: white;">Speak</button>
+              <button onclick="stopTTS()"
+                class="w-14 py-3 rounded-lg font-bold transition-all border shadow-sm hover:bg-[var(--border)] flex items-center justify-center"
+                style="border-color: var(--border); color: var(--fg); background: var(--bg-elevated);"><i
+                  class="fas fa-stop"></i></button>
             </div>
           </div>
         </div>
 
         <!-- Tool 9: Canvas Background Remover (Chroma key) -->
-        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full" style="border-top-color: #ef4444;">
-          <div class="absolute inset-0 bg-gradient-to-br from-[#ef4444]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #ef4444;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#ef4444]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
           <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
-             <h3 class="font-display text-xl font-bold">White BG Eraser</h3>
-             <i class="fas fa-eraser text-[#ef4444]"></i>
+            <h3 class="font-display text-xl font-bold">White BG Eraser</h3>
+            <i class="fas fa-eraser text-[#ef4444]"></i>
           </div>
           <div class="flex flex-col gap-4 relative z-10 flex-1 w-full">
-            <div class="flex-1 border-2 border-dashed rounded-xl flex items-center justify-center bg-[url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYNgvwMDA/x9O4wWjGoY1DDABTBUDFGEY34Bx1MAoG4Y/oMBwR8h8QA8AuK8aIfR01MIAAAAASUVORK5CYII=')] bg-repeat relative overflow-hidden group-hover:border-[#ef4444] transition-colors" style="border-color: var(--border);">
-               <canvas id="bg-canvas" class="max-w-full max-h-[140px] absolute inset-0 m-auto" style="display:none;"></canvas>
-               <input type="file" id="bg-upload" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="loadBgImage(event)">
-               <div id="bg-placeholder" class="text-center pointer-events-none z-0 px-2">
-                  <i class="fas fa-cloud-upload-alt text-2xl text-[var(--muted)] mb-1"></i>
-                  <p class="text-xs text-[var(--muted)]">Upload logo to remove white BG</p>
-               </div>
+            <div
+              class="flex-1 border-2 border-dashed rounded-xl flex items-center justify-center bg-[url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYNgvwMDA/x9O4wWjGoY1DDABTBUDFGEY34Bx1MAoG4Y/oMBwR8h8QA8AuK8aIfR01MIAAAAASUVORK5CYII=')] bg-repeat relative overflow-hidden group-hover:border-[#ef4444] transition-colors"
+              style="border-color: var(--border);">
+              <canvas id="bg-canvas" class="max-w-full max-h-[140px] absolute inset-0 m-auto"
+                style="display:none;"></canvas>
+              <input type="file" id="bg-upload" accept="image/*"
+                class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="loadBgImage(event)">
+              <div id="bg-placeholder" class="text-center pointer-events-none z-0 px-2">
+                <i class="fas fa-cloud-upload-alt text-2xl text-[var(--muted)] mb-1"></i>
+                <p class="text-xs text-[var(--muted)]">Upload logo to remove white BG</p>
+              </div>
             </div>
             <div class="mt-auto flex-shrink-0 flex gap-2 pt-2 relative z-20">
-              <button onclick="removeWhiteBg()" class="flex-1 py-3 shadow-lg font-bold rounded-lg transition-all hover:-translate-y-1 text-sm" style="background: #ef4444; color: white;">Erase BG</button>
-              <button onclick="downloadBgImage()" class="flex-1 py-3 shadow-lg font-bold rounded-lg transition-all hover:-translate-y-1 text-sm border" style="background: var(--bg-elevated); color: var(--fg); border-color: var(--border);"><i class="fas fa-download mr-1"></i> Save</button>
+              <button onclick="removeWhiteBg()"
+                class="flex-1 py-3 shadow-lg font-bold rounded-lg transition-all hover:-translate-y-1 text-sm"
+                style="background: #ef4444; color: white;">Erase BG</button>
+              <button onclick="downloadBgImage()"
+                class="flex-1 py-3 shadow-lg font-bold rounded-lg transition-all hover:-translate-y-1 text-sm border"
+                style="background: var(--bg-elevated); color: var(--fg); border-color: var(--border);"><i
+                  class="fas fa-download mr-1"></i> Save</button>
             </div>
           </div>
         </div>
+
+        <!-- Tool 10: Glassmorphism CSS -->
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #06b6d4;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#06b6d4]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
+            <h3 class="font-display text-xl font-bold">Glassmorphism</h3>
+            <i class="fas fa-cubes text-[#06b6d4]"></i>
+          </div>
+          <div class="flex flex-col gap-4 relative z-10 flex-1 w-full">
+            <div
+              class="flex-1 rounded-xl border flex items-center justify-center p-4 relative overflow-hidden bg-cover bg-center"
+              style="background-image: url('https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=400&h=200&fit=crop');">
+              <div id="glass-preview"
+                class="w-full h-full rounded-lg border flex items-center justify-center border-white/20 bg-white/10 backdrop-blur-md shadow-lg transition-all text-white font-bold tracking-widest text-sm">
+                PREVIEW</div>
+            </div>
+            <div class="flex-shrink-0 grid grid-cols-2 gap-2 text-sm">
+              <div>
+                <label class="text-[var(--muted)] text-xs">Blur</label>
+                <input type="range" id="glass-blur" min="0" max="20" value="10"
+                  class="w-full h-1 bg-[var(--border)] appearance-none mt-1" oninput="updateGlass()">
+              </div>
+              <div>
+                <label class="text-[var(--muted)] text-xs">Opacity</label>
+                <input type="range" id="glass-op" min="0" max="100" value="10"
+                  class="w-full h-1 bg-[var(--border)] appearance-none mt-1" oninput="updateGlass()">
+              </div>
+            </div>
+            <div class="mt-auto pt-2">
+              <button onclick="copyGlassCss()" id="btn-glass-copy"
+                class="w-full py-2 bg-black/20 border border-[var(--border)] rounded font-mono text-xs hover:bg-[var(--border)] transition">Copy
+                CSS</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 11: Word & Reading Time -->
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #84cc16;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#84cc16]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between mb-2 relative z-10 flex-shrink-0">
+            <h3 class="font-display text-xl font-bold">Text Insights</h3>
+            <i class="fas fa-file-word text-[#84cc16]"></i>
+          </div>
+          <div class="flex flex-col gap-2 relative z-10 flex-1 pt-2 w-full">
+            <textarea id="text-insights-input"
+              class="w-full flex-1 min-h-[100px] bg-black/20 border rounded-lg px-3 py-2 text-sm outline-none resize-none"
+              style="border-color: var(--border); color: var(--fg);" placeholder="Type or paste text..."
+              oninput="updateTextInsights()"></textarea>
+            <div class="grid grid-cols-3 gap-2 mt-auto pt-2">
+              <div class="bg-black/20 border rounded p-2 text-center" style="border-color: var(--border);">
+                <div id="ti-words" class="font-bold text-[#84cc16]">0</div>
+                <div class="text-[10px] text-[var(--muted)] uppercase">Words</div>
+              </div>
+              <div class="bg-black/20 border rounded p-2 text-center" style="border-color: var(--border);">
+                <div id="ti-chars" class="font-bold text-[#84cc16]">0</div>
+                <div class="text-[10px] text-[var(--muted)] uppercase">Chars</div>
+              </div>
+              <div class="bg-black/20 border rounded p-2 text-center" style="border-color: var(--border);">
+                <div id="ti-time" class="font-bold text-[#84cc16]">0m</div>
+                <div class="text-[10px] text-[var(--muted)] uppercase">Reading</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 12: Base64 Encoder/Decoder -->
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #6366f1;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#6366f1]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
+            <h3 class="font-display text-xl font-bold">Base64 Tool</h3>
+            <i class="fas fa-code text-[#6366f1]"></i>
+          </div>
+          <div class="flex flex-col gap-3 relative z-10 flex-1 w-full">
+            <textarea id="b64-input"
+              class="w-full flex-1 h-20 bg-black/20 border rounded-lg px-3 py-2 text-sm outline-none resize-none font-mono"
+              style="border-color: var(--border); color: var(--fg);" placeholder="Input text here..."></textarea>
+            <div class="flex gap-2">
+              <button onclick="encodeB64()"
+                class="flex-1 py-1 bg-[#6366f1] text-white rounded text-sm font-bold shadow hover:-translate-y-0.5 transition">Encode</button>
+              <button onclick="decodeB64()"
+                class="flex-1 py-1 border border-[var(--border)] text-[var(--fg)] rounded text-sm hover:bg-[var(--border)] transition">Decode</button>
+            </div>
+            <textarea id="b64-output"
+              class="w-full h-16 bg-black/40 border rounded-lg px-3 py-2 text-sm outline-none resize-none font-mono text-[var(--muted)]"
+              style="border-color: var(--border);" readonly placeholder="Result..."></textarea>
+          </div>
+        </div>
+
+        <!-- Tool 13: Keycode Extractor -->
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #c026d3;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#c026d3]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
+            <h3 class="font-display text-xl font-bold">Keycode Info</h3>
+            <i class="fas fa-keyboard text-[#c026d3]"></i>
+          </div>
+          <div class="flex flex-col gap-3 relative z-10 flex-1 w-full items-center justify-center">
+            <input type="text" id="keycode-input" class="absolute left-[-9999px]" onkeydown="handleKeycode(event)" />
+            <div
+              class="w-full flex-1 border-2 border-dashed rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-[#c026d3] transition"
+              style="border-color: var(--border);" onclick="document.getElementById('keycode-input').focus()">
+              <div id="kc-main" class="text-4xl font-mono font-bold text-[var(--fg)]">...</div>
+              <div class="text-xs text-[var(--muted)] mt-1">Click & Press any key</div>
+            </div>
+            <div class="w-full grid grid-cols-2 gap-2 text-center mt-2">
+              <div class="bg-black/20 border rounded p-1 text-xs" style="border-color: var(--border);"><span
+                  class="text-[var(--muted)]">code: </span><span id="kc-code" class="font-mono text-[#c026d3]">-</span>
+              </div>
+              <div class="bg-black/20 border rounded p-1 text-xs" style="border-color: var(--border);"><span
+                  class="text-[var(--muted)]">key: </span><span id="kc-key" class="font-mono text-[#c026d3]">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 14: Screen Color Picker -->
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #14b8a6;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#14b8a6]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
+            <h3 class="font-display text-xl font-bold">Eye Dropper</h3>
+            <i class="fas fa-eye-dropper text-[#14b8a6]"></i>
+          </div>
+          <div class="flex flex-col gap-3 relative z-10 flex-1 w-full items-center justify-center">
+            <div id="eyedrop-preview"
+              class="w-20 h-20 rounded-full border-4 shadow-lg transition-colors flex items-center justify-center"
+              style="border-color: var(--border); background: var(--bg-nav);">
+              <i class="fas fa-tint text-[var(--muted)] opacity-50"></i>
+            </div>
+            <div id="eyedrop-hex" class="font-mono text-lg font-bold tracking-widest text-[#14b8a6] mt-2">- - -</div>
+            <button onclick="pickColor()"
+              class="mt-auto w-full py-3 bg-[#14b8a6] text-white rounded-lg font-bold shadow hover:-translate-y-1 transition">Pick
+              Color From Screen</button>
+          </div>
+        </div>
+
+        <!-- Tool 15: CSS Gradient Builder -->
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #f43f5e;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#f43f5e]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
+            <h3 class="font-display text-xl font-bold">Gradient Forge</h3>
+            <i class="fas fa-layer-group text-[#f43f5e]"></i>
+          </div>
+          <div class="flex flex-col gap-3 relative z-10 flex-1 w-full">
+            <div id="grad-preview" class="w-full flex-1 min-h-[80px] rounded-xl border shadow-inner transition-colors"
+              style="border-color: var(--border); background: linear-gradient(90deg, #f43f5e, #fb923c);"></div>
+            <div class="flex gap-2 items-center flex-shrink-0">
+              <input type="color" id="grad-c1" value="#f43f5e" oninput="updateGradient()"
+                class="w-1/2 h-8 cursor-pointer rounded bg-transparent border-0">
+              <input type="color" id="grad-c2" value="#fb923c" oninput="updateGradient()"
+                class="w-1/2 h-8 cursor-pointer rounded bg-transparent border-0">
+            </div>
+            <div class="mt-auto pt-2">
+              <button onclick="copyGradientCss()" id="btn-grad-copy"
+                class="w-full py-2 bg-black/20 border border-[var(--border)] rounded font-mono text-xs hover:bg-[var(--border)] transition">Copy
+                CSS</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 16: Voice Dictation -->
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #38bdf8;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#38bdf8]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
+            <h3 class="font-display text-xl font-bold">Dictation</h3>
+            <i class="fas fa-microphone text-[#38bdf8]"></i>
+          </div>
+          <div class="flex flex-col gap-3 relative z-10 flex-1 w-full">
+            <div class="flex-1 border rounded-lg bg-black/20 p-3 overflow-y-auto min-h-[100px] text-sm"
+              style="border-color: var(--border);">
+              <p id="dictation-text" class="text-[var(--muted)]">Click Start and begin speaking...</p>
+            </div>
+            <div class="mt-auto flex gap-2 pt-2">
+              <button onclick="startDictation()" id="btn-dict-start"
+                class="flex-1 py-2 bg-[#38bdf8] text-black font-bold rounded hover:-translate-y-0.5 transition"><i
+                  class="fas fa-play mr-1"></i> Start</button>
+              <button onclick="stopDictation()" class="w-12 py-2 border rounded hover:bg-[var(--border)] transition"
+                style="border-color: var(--border); color: var(--fg);"><i class="fas fa-stop"></i></button>
+              <button onclick="navigator.clipboard.writeText(document.getElementById('dictation-text').innerText)"
+                class="w-12 py-2 border rounded hover:bg-[var(--border)] transition"
+                style="border-color: var(--border); color: var(--fg);"><i class="fas fa-copy"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 17: Device & Viewport Info -->
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #a855f7;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#a855f7]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
+            <h3 class="font-display text-xl font-bold">Device Spec</h3>
+            <i class="fas fa-mobile-alt text-[#a855f7]"></i>
+          </div>
+          <div class="flex flex-col relative z-10 flex-1 w-full justify-center">
+            <div class="text-center mb-4">
+              <div id="device-res" class="text-3xl font-mono font-bold text-[#a855f7]">0x0</div>
+              <div class="text-xs text-[var(--muted)] uppercase tracking-widest mt-1">Viewport Resolution</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="border p-2 rounded bg-black/20" style="border-color: var(--border);">
+                <div class="text-[var(--muted)] mb-1">Color Depth</div>
+                <div id="device-color" class="font-bold text-[var(--fg)]">-</div>
+              </div>
+              <div class="border p-2 rounded bg-black/20" style="border-color: var(--border);">
+                <div class="text-[var(--muted)] mb-1">Pixel Ratio</div>
+                <div id="device-dpr" class="font-bold text-[var(--fg)]">-</div>
+              </div>
+              <div class="border p-2 rounded bg-black/20 col-span-2" style="border-color: var(--border);">
+                <div class="text-[var(--muted)] mb-1">User Agent</div>
+                <div id="device-ua" class="font-mono text-[10px] text-[var(--fg)] truncate">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 18: URL Encoder/Decoder -->
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #fbbf24;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#fbbf24]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
+            <h3 class="font-display text-xl font-bold">URL Codec</h3>
+            <i class="fas fa-link text-[#fbbf24]"></i>
+          </div>
+          <div class="flex flex-col gap-3 relative z-10 flex-1 w-full">
+            <textarea id="url-input"
+              class="w-full flex-1 h-20 bg-black/20 border rounded-lg px-3 py-2 text-sm outline-none resize-none font-mono break-all"
+              style="border-color: var(--border); color: var(--fg);" placeholder="Enter URL or string..."></textarea>
+            <div class="flex gap-2">
+              <button onclick="encodeUrl()"
+                class="flex-1 py-1 bg-[#fbbf24] text-black rounded text-sm font-bold shadow hover:-translate-y-0.5 transition">Encode</button>
+              <button onclick="decodeUrl()"
+                class="flex-1 py-1 border border-[var(--border)] text-[var(--fg)] rounded text-sm hover:bg-[var(--border)] transition">Decode</button>
+            </div>
+            <textarea id="url-output"
+              class="w-full h-16 bg-black/40 border rounded-lg px-3 py-2 text-sm outline-none resize-none font-mono text-[var(--muted)] break-all"
+              style="border-color: var(--border);" readonly placeholder="Result..."></textarea>
+          </div>
+        </div>
+
+        <!-- Tool 19: Text Case Converter -->
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #4ade80;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#4ade80]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between mb-2 relative z-10 flex-shrink-0">
+            <h3 class="font-display text-xl font-bold">Case Switcher</h3>
+            <i class="fas fa-font text-[#4ade80]"></i>
+          </div>
+          <div class="flex flex-col gap-2 relative z-10 flex-1 pt-2 w-full">
+            <textarea id="case-input"
+              class="w-full flex-1 min-h-[80px] bg-black/20 border rounded-lg px-3 py-2 text-sm outline-none resize-none"
+              style="border-color: var(--border); color: var(--fg);" placeholder="Enter text..."></textarea>
+            <div class="grid grid-cols-2 gap-2 mt-auto">
+              <button onclick="changeCase('upper')"
+                class="py-1 text-xs border rounded hover:bg-[var(--border)] transition"
+                style="border-color: var(--border); color: var(--fg);">UPPERCASE</button>
+              <button onclick="changeCase('lower')"
+                class="py-1 text-xs border rounded hover:bg-[var(--border)] transition"
+                style="border-color: var(--border); color: var(--fg);">lowercase</button>
+              <button onclick="changeCase('title')"
+                class="py-1 text-xs border rounded hover:bg-[var(--border)] transition"
+                style="border-color: var(--border); color: var(--fg);">Title Case</button>
+              <button onclick="changeCase('camel')"
+                class="py-1 text-xs border rounded hover:bg-[var(--border)] transition"
+                style="border-color: var(--border); color: var(--fg);">camelCase</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 20: Aspect Ratio Calc -->
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #f87171;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#f87171]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
+            <h3 class="font-display text-xl font-bold">Aspect Ratio</h3>
+            <i class="fas fa-crop-alt text-[#f87171]"></i>
+          </div>
+          <div class="flex flex-col gap-3 relative z-10 flex-1 w-full justify-center">
+            <div class="flex items-center gap-2">
+              <div class="flex-1 text-center"><label class="text-[10px] text-[var(--muted)] uppercase">Width
+                  1</label><input type="number" id="ar-w1" value="1920"
+                  class="w-full bg-black/20 border rounded p-2 text-center" style="border-color: var(--border);"
+                  oninput="calcRatio('w2')"></div>
+              <div class="text-[var(--muted)] pt-4">:</div>
+              <div class="flex-1 text-center"><label class="text-[10px] text-[var(--muted)] uppercase">Height
+                  1</label><input type="number" id="ar-h1" value="1080"
+                  class="w-full bg-black/20 border rounded p-2 text-center" style="border-color: var(--border);"
+                  oninput="calcRatio('w2')"></div>
+            </div>
+            <div class="w-full flex items-center justify-center my-1"><i
+                class="fas fa-equals text-[var(--muted)] text-sm"></i></div>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 text-center"><label class="text-[10px] text-[var(--muted)] uppercase">Width
+                  2</label><input type="number" id="ar-w2" value="1280"
+                  class="w-full bg-black/20 border rounded p-2 text-center" style="border-color: var(--border);"
+                  oninput="calcRatio('h2')"></div>
+              <div class="text-[var(--muted)] pt-4">:</div>
+              <div class="flex-1 text-center"><label class="text-[10px] text-[var(--muted)] uppercase">Height
+                  2</label><input type="number" id="ar-h2" value="720"
+                  class="w-full bg-black/20 border rounded p-2 text-center text-[#f87171] font-bold"
+                  style="border-color: var(--border);" oninput="calcRatio('w2')"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 21: Lorem Ipsum Gen -->
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #2dd4bf;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#2dd4bf]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
+            <h3 class="font-display text-xl font-bold">Lorem Ipsum</h3>
+            <i class="fas fa-align-left text-[#2dd4bf]"></i>
+          </div>
+          <div class="flex flex-col gap-3 relative z-10 flex-1 w-full">
+            <div class="flex items-center justify-between bg-black/20 border rounded-lg p-2 flex-shrink-0"
+              style="border-color: var(--border);">
+              <span class="text-sm text-[var(--muted)]">Paragraphs: <span id="lorem-val"
+                  class="font-bold text-[#2dd4bf]">3</span></span>
+              <input type="range" id="lorem-len" min="1" max="10" value="3"
+                class="w-32 h-1 bg-[var(--border)] appearance-none"
+                oninput="document.getElementById('lorem-val').innerText = this.value">
+            </div>
+            <textarea id="lorem-output"
+              class="w-full flex-1 min-h-[100px] bg-black/40 border rounded-lg px-3 py-2 text-xs outline-none resize-none text-[var(--muted)]"
+              style="border-color: var(--border);" readonly>Lorem ipsum...</textarea>
+            <div class="mt-auto flex gap-2 pt-2">
+              <button onclick="genLorem()"
+                class="flex-1 py-2 bg-[#2dd4bf] text-black font-bold rounded hover:-translate-y-0.5 transition shadow">Generate</button>
+              <button onclick="navigator.clipboard.writeText(document.getElementById('lorem-output').value)"
+                class="w-12 py-2 border rounded hover:bg-[var(--border)] transition flex items-center justify-center"
+                style="border-color: var(--border); color: var(--fg);"><i class="fas fa-copy"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 22: JSON Formatter -->
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #eab308;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#eab308]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
+            <h3 class="font-display text-xl font-bold">JSON Prettifier</h3>
+            <i class="fas fa-indent text-[#eab308]"></i>
+          </div>
+          <div class="flex flex-col gap-3 relative z-10 flex-1 w-full">
+            <textarea id="json-input"
+              class="w-full flex-1 h-20 bg-black/20 border rounded-lg px-3 py-2 text-[10px] outline-none resize-none font-mono"
+              style="border-color: var(--border); color: var(--fg);"
+              placeholder="Paste minified JSON here..."></textarea>
+            <div class="flex gap-2">
+              <button onclick="formatJson()"
+                class="flex-1 py-1 bg-[#eab308] text-black rounded text-sm font-bold shadow hover:-translate-y-0.5 transition">Format</button>
+              <button onclick="navigator.clipboard.writeText(document.getElementById('json-output').value)"
+                class="w-12 py-1 border border-[var(--border)] text-[var(--fg)] rounded flex items-center justify-center hover:bg-[var(--border)] transition"><i
+                  class="fas fa-copy"></i></button>
+            </div>
+            <textarea id="json-output"
+              class="w-full flex-1 h-20 bg-black/40 border rounded-lg px-3 py-2 text-[10px] outline-none resize-none font-mono text-[#eab308] whitespace-pre"
+              style="border-color: var(--border);" readonly placeholder="Formatted JSON will appear here..."></textarea>
+          </div>
+        </div>
+
+        <!-- Tool 23: Markdown Previewer -->
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #ec4899;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#ec4899]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
+            <h3 class="font-display text-xl font-bold">MD Preview</h3>
+            <i class="fab fa-markdown text-[#ec4899]"></i>
+          </div>
+          <div class="flex flex-col gap-3 relative z-10 flex-1 w-full">
+            <textarea id="md-input" oninput="previewMarkdown()"
+              class="w-full flex-1 h-20 bg-black/20 border rounded-lg px-3 py-2 text-xs outline-none resize-none font-mono"
+              style="border-color: var(--border); color: var(--fg);" placeholder="# Markdown
+Type **markdown** here..."></textarea>
+            <div class="text-[10px] text-[var(--muted)] text-center uppercase tracking-widest"><i
+                class="fas fa-arrow-down"></i> Preview <i class="fas fa-arrow-down"></i></div>
+            <div id="md-output" class="w-full flex-1 h-20 bg-black/40 border rounded-lg p-3 text-xs overflow-y-auto"
+              style="border-color: var(--border); color: var(--fg);"></div>
+          </div>
+        </div>
+
+        <!-- Tool 24: Box Shadow Maker -->
+        <div class="card p-6 border-t-4 shadow-2xl relative overflow-hidden group flex flex-col h-full"
+          style="border-top-color: #8b5cf6;">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-[#8b5cf6]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between mb-4 relative z-10 flex-shrink-0">
+            <h3 class="font-display text-xl font-bold">Shadow Forge</h3>
+            <i class="fas fa-clone text-[#8b5cf6]"></i>
+          </div>
+          <div class="flex flex-col gap-3 relative z-10 flex-1 w-full">
+            <div class="flex-1 rounded-xl border flex items-center justify-center p-4 bg-black/10"
+              style="border-color: var(--border);">
+              <div id="shadow-preview" class="w-20 h-20 bg-white/5 rounded-xl transition-shadow border border-white/10"
+                style="box-shadow: 10px 10px 15px rgba(0,0,0,0.5);"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-x-2 gap-y-1 text-xs">
+              <div><label class="text-[var(--muted)] text-[10px]">X Offset</label><input type="range" id="shad-x"
+                  min="-50" max="50" value="10" class="w-full h-1 bg-[var(--border)] appearance-none"
+                  oninput="updateShadow()"></div>
+              <div><label class="text-[var(--muted)] text-[10px]">Y Offset</label><input type="range" id="shad-y"
+                  min="-50" max="50" value="10" class="w-full h-1 bg-[var(--border)] appearance-none"
+                  oninput="updateShadow()"></div>
+              <div><label class="text-[var(--muted)] text-[10px]">Blur</label><input type="range" id="shad-b" min="0"
+                  max="50" value="15" class="w-full h-1 bg-[var(--border)] appearance-none" oninput="updateShadow()">
+              </div>
+              <div><label class="text-[var(--muted)] text-[10px]">Spread</label><input type="range" id="shad-s"
+                  min="-20" max="50" value="0" class="w-full h-1 bg-[var(--border)] appearance-none"
+                  oninput="updateShadow()"></div>
+            </div>
+            <div class="mt-auto pt-2">
+              <button onclick="copyShadowCss()" id="btn-shad-copy"
+                class="w-full py-2 bg-black/20 border border-[var(--border)] rounded font-mono text-xs hover:bg-[var(--border)] transition">Copy
+                CSS</button>
+            </div>
+          </div>
+        </div>
+
+
 
       </div>
     </div>
@@ -595,7 +1174,8 @@
         btn.innerText = "Pause"; btn.style.background = "#f59e0b";
         ring.style.boxShadow = "0 0 30px rgba(245,158,11,0.5)"; ring.style.borderColor = "#f59e0b";
         pomoInterval = setInterval(() => {
-          if (pomoTime > 0) { pomoTime--; updatePomoDisplay();
+          if (pomoTime > 0) {
+            pomoTime--; updatePomoDisplay();
           } else {
             clearInterval(pomoInterval); pomoRunning = false;
             btn.innerText = "Start"; btn.style.background = "#10b981";
@@ -616,20 +1196,20 @@
     function generateQR() {
       const val = document.getElementById('qr-input').value;
       const c = document.getElementById('qr-container');
-      if(val.trim()){
-         c.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(val)}&bgcolor=FFFFFF&color=000000" alt="QR Code" class="w-full max-w-[120px] rounded-md shadow-md animate-fade-in">`;
-         c.classList.remove('bg-black/10');
+      if (val.trim()) {
+        c.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(val)}&bgcolor=FFFFFF&color=000000" alt="QR Code" class="w-full max-w-[120px] rounded-md shadow-md animate-fade-in">`;
+        c.classList.remove('bg-black/10');
       } else {
-         c.innerHTML = `<i class="fas fa-exclamation-circle text-red-500 text-3xl mb-1"></i><span class="text-xs text-red-500">Invalid input</span>`;
+        c.innerHTML = `<i class="fas fa-exclamation-circle text-red-500 text-3xl mb-1"></i><span class="text-xs text-red-500">Invalid input</span>`;
       }
     }
 
     // Tool 8: TTS
     let synth = window.speechSynthesis;
     function playTTS() {
-      if(synth.speaking) { synth.cancel(); }
+      if (synth.speaking) { synth.cancel(); }
       const text = document.getElementById('tts-input').value;
-      if(text.trim()) {
+      if (text.trim()) {
         const utterThis = new SpeechSynthesisUtterance(text);
         utterThis.onend = () => document.getElementById('btn-tts').innerText = "Speak";
         document.getElementById('btn-tts').innerText = "Speaking...";
@@ -637,54 +1217,274 @@
       }
     }
     function stopTTS() {
-       if(synth.speaking) { synth.cancel(); document.getElementById('btn-tts').innerText = "Speak"; }
+      if (synth.speaking) { synth.cancel(); document.getElementById('btn-tts').innerText = "Speak"; }
     }
 
     // Tool 9: White BG Eraser
     let originalImage = null;
     function loadBgImage(e) {
-       const file = e.target.files[0];
-       if(!file) return;
-       const reader = new FileReader();
-       reader.onload = function(event) {
-          const img = new Image();
-          img.onload = function() {
-             originalImage = img;
-             const canvas = document.getElementById('bg-canvas');
-             const ctx = canvas.getContext('2d');
-             canvas.width = img.width; canvas.height = img.height;
-             ctx.drawImage(img, 0, 0);
-             canvas.style.display = 'block';
-             document.getElementById('bg-placeholder').style.display = 'none';
-          }
-          img.src = event.target.result;
-       }
-       reader.readAsDataURL(file);
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const img = new Image();
+        img.onload = function () {
+          originalImage = img;
+          const canvas = document.getElementById('bg-canvas');
+          const ctx = canvas.getContext('2d');
+          canvas.width = img.width; canvas.height = img.height;
+          ctx.drawImage(img, 0, 0);
+          canvas.style.display = 'block';
+          document.getElementById('bg-placeholder').style.display = 'none';
+        }
+        img.src = event.target.result;
+      }
+      reader.readAsDataURL(file);
     }
     function removeWhiteBg() {
-       if(!originalImage) return;
-       const canvas = document.getElementById('bg-canvas');
-       const ctx = canvas.getContext('2d', { willReadFrequently: true });
-       ctx.drawImage(originalImage, 0, 0);
-       const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-       const data = imgData.data;
-       for (let i = 0; i < data.length; i += 4) {
-          // If pixel is close to white
-          if (data[i] > 200 && data[i+1] > 200 && data[i+2] > 200) {
-              data[i + 3] = 0; // Set alpha to 0 (transparent)
-          }
-       }
-       ctx.putImageData(imgData, 0, 0);
+      if (!originalImage) return;
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(originalImage, 0, 0);
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imgData.data;
+      for (let i = 0; i < data.length; i += 4) {
+        // If pixel is close to white
+        if (data[i] > 200 && data[i + 1] > 200 && data[i + 2] > 200) {
+          data[i + 3] = 0; // Set alpha to 0 (transparent)
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
     }
     function downloadBgImage() {
-       const canvas = document.getElementById('bg-canvas');
-       if(!originalImage) return;
-       const link = document.createElement('a');
-       link.download = 'erased-bg.png';
-       link.href = canvas.toDataURL('image/png');
-       link.click();
+      const canvas = document.getElementById('bg-canvas');
+      if (!originalImage) return;
+      const link = document.createElement('a');
+      link.download = 'erased-bg.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
     }
+
+    // Extended Tools Logic
+
+    // Tool 10: Glassmorphism
+    function updateGlass() {
+      const blur = document.getElementById('glass-blur').value;
+      const op = document.getElementById('glass-op').value / 100;
+      const pr = document.getElementById('glass-preview');
+      pr.style.backdropFilter = `blur(${blur}px)`;
+      pr.style.backgroundColor = `rgba(255, 255, 255, ${op})`;
+    }
+    function copyGlassCss() {
+      const blur = document.getElementById('glass-blur').value;
+      const op = document.getElementById('glass-op').value / 100;
+      const css = `background: rgba(255, 255, 255, ${op});\nbackdrop-filter: blur(${blur}px);\n-webkit-backdrop-filter: blur(${blur}px);\nborder: 1px solid rgba(255, 255, 255, 0.2);\nborder-radius: 8px;`;
+      navigator.clipboard.writeText(css);
+      const btn = document.getElementById('btn-glass-copy');
+      btn.innerText = "COPIED!";
+      setTimeout(() => btn.innerText = "Copy CSS", 1500);
+    }
+    window.addEventListener('DOMContentLoaded', () => { setTimeout(updateGlass, 100); });
+
+    // Tool 11: Text Insights
+    function updateTextInsights() {
+      const text = document.getElementById('text-insights-input').value;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const chars = text.length;
+      const time = Math.ceil(words / 200); // avg 200 wpm
+      document.getElementById('ti-words').innerText = words;
+      document.getElementById('ti-chars').innerText = chars;
+      document.getElementById('ti-time').innerText = time + 'm';
+    }
+
+    // Tool 12: Base64
+    function encodeB64() {
+      try { document.getElementById('b64-output').value = btoa(document.getElementById('b64-input').value); } catch (e) { document.getElementById('b64-output').value = "Error encoding"; }
+    }
+    function decodeB64() {
+      try { document.getElementById('b64-output').value = atob(document.getElementById('b64-input').value); } catch (e) { document.getElementById('b64-output').value = "Error decoding"; }
+    }
+
+    // Tool 13: Keycode
+    function handleKeycode(e) {
+      e.preventDefault();
+      document.getElementById('kc-main').innerText = e.keyCode;
+      document.getElementById('kc-code').innerText = e.code;
+      document.getElementById('kc-key').innerText = e.key === ' ' ? 'Space' : e.key;
+    }
+
+    // Tool 14: Eye Dropper
+    async function pickColor() {
+      if (!window.EyeDropper) {
+        document.getElementById('eyedrop-hex').innerText = "Not Supported"; return;
+      }
+      try {
+        const dropper = new EyeDropper();
+        const res = await dropper.open();
+        document.getElementById('eyedrop-hex').innerText = res.sRGBHex;
+        document.getElementById('eyedrop-preview').style.backgroundColor = res.sRGBHex;
+        document.getElementById('eyedrop-preview').innerHTML = ""; // remove icon
+        navigator.clipboard.writeText(res.sRGBHex);
+      } catch (e) { console.log(e); }
+    }
+
+    // Tool 15: Gradient Loader
+    function updateGradient() {
+      const c1 = document.getElementById('grad-c1').value;
+      const c2 = document.getElementById('grad-c2').value;
+      document.getElementById('grad-preview').style.background = `linear-gradient(90deg, ${c1}, ${c2})`;
+    }
+    function copyGradientCss() {
+      const c1 = document.getElementById('grad-c1').value;
+      const c2 = document.getElementById('grad-c2').value;
+      navigator.clipboard.writeText(`background: linear-gradient(90deg, ${c1}, ${c2});`);
+      const btn = document.getElementById('btn-grad-copy');
+      btn.innerText = "COPIED!";
+      setTimeout(() => btn.innerText = "Copy CSS", 1500);
+    }
+
+    // Tool 16: Dictation (Speech Recognition)
+    let recognition;
+    if ('webkitSpeechRecognition' in window) {
+      recognition = new webkitSpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.onresult = function (e) {
+        let final = '';
+        for (let i = e.resultIndex; i < e.results.length; ++i) {
+          if (e.results[i].isFinal) final += e.results[i][0].transcript;
+        }
+        if (final) {
+          const p = document.getElementById('dictation-text');
+          if (p.innerText === "Click Start and begin speaking...") p.innerText = "";
+          p.innerText += final + " ";
+        }
+      };
+    }
+    function startDictation() {
+      if (!recognition) { alert("Speech API not supported in your browser."); return; }
+      document.getElementById('btn-dict-start').innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Listening...';
+      recognition.start();
+    }
+    function stopDictation() {
+      if (recognition) {
+        recognition.stop();
+        document.getElementById('btn-dict-start').innerHTML = '<i class="fas fa-play mr-1"></i> Start';
+      }
+    }
+
+    // Tool 17: Device Info
+    function updateDeviceInfo() {
+      document.getElementById('device-res').innerText = window.innerWidth + 'x' + window.innerHeight;
+      document.getElementById('device-color').innerText = screen.colorDepth + '-bit';
+      document.getElementById('device-dpr').innerText = window.devicePixelRatio;
+      document.getElementById('device-ua').innerText = navigator.userAgent;
+    }
+    window.addEventListener('resize', updateDeviceInfo);
+    window.addEventListener('load', updateDeviceInfo);
+
+    // Tool 18: URL Codec
+    function encodeUrl() {
+      document.getElementById('url-output').value = encodeURIComponent(document.getElementById('url-input').value);
+    }
+    function decodeUrl() {
+      try { document.getElementById('url-output').value = decodeURIComponent(document.getElementById('url-input').value); }
+      catch (e) { document.getElementById('url-output').value = "Error decoding URL"; }
+    }
+
+    // Tool 19: Case Switcher
+    function changeCase(type) {
+      let val = document.getElementById('case-input').value;
+      if (!val) return;
+      if (type === 'upper') val = val.toUpperCase();
+      else if (type === 'lower') val = val.toLowerCase();
+      else if (type === 'title') val = val.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
+      else if (type === 'camel') val = val.replace(/(?:^\w|[A-Z]|\b\w)/g, (w, i) => i === 0 ? w.toLowerCase() : w.toUpperCase()).replace(/\s+/g, '');
+      document.getElementById('case-input').value = val;
+    }
+
+    // Tool 20: Aspect Ratio
+    function calcRatio(toCalc) {
+      const w1 = parseFloat(document.getElementById('ar-w1').value) || 0;
+      const h1 = parseFloat(document.getElementById('ar-h1').value) || 0;
+      if (toCalc === 'w2') {
+        const h2 = parseFloat(document.getElementById('ar-h2').value) || 0;
+        document.getElementById('ar-w2').value = (h2 * (w1 / h1)).toFixed(2).replace(/\.00$/, '');
+      } else {
+        const w2 = parseFloat(document.getElementById('ar-w2').value) || 0;
+        document.getElementById('ar-h2').value = (w2 * (h1 / w1)).toFixed(2).replace(/\.00$/, '');
+      }
+    }
+
+    // Tool 21: Lorem Ipsum
+    function genLorem() {
+      const paras = document.getElementById('lorem-len').value;
+      const text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+      let out = [];
+      for (let i = 0; i < paras; i++) { out.push(text); }
+      document.getElementById('lorem-output').value = out.join('\n\n');
+    }
+
+    // Tool 22: JSON Prettifier
+    function formatJson() {
+      const input = document.getElementById('json-input').value;
+      const out = document.getElementById('json-output');
+      if (!input.trim()) return;
+      try {
+        const parsed = JSON.parse(input);
+        out.value = JSON.stringify(parsed, null, 4);
+        out.classList.remove('text-red-500');
+        out.classList.add('text-[#eab308]');
+      } catch (e) {
+        out.value = "Invalid JSON:\n" + e.message;
+        out.classList.remove('text-[#eab308]');
+        out.classList.add('text-red-500');
+      }
+    }
+
+    // Tool 23: Markdown Previewer (Basic Regex Parser)
+    function previewMarkdown() {
+      let text = document.getElementById('md-input').value;
+      if (!text) { document.getElementById('md-output').innerHTML = ''; return; }
+
+      text = text.replace(/^### (.*$)/gim, '<h3 class="text-lg font-bold mt-1 max-w-full break-words">$1</h3>');
+      text = text.replace(/^## (.*$)/gim, '<h2 class="text-xl font-bold mt-1 max-w-full break-words">$1</h2>');
+      text = text.replace(/^# (.*$)/gim, '<h1 class="text-2xl font-bold mt-1 max-w-full break-words">$1</h1>');
+
+      text = text.replace(/\*\*(.*?)\*\*/gim, '<b>$1</b>');
+      text = text.replace(/\*(.*?)\*/gim, '<i>$1</i>');
+
+      text = text.replace(/\[(.*?)\]\((.*?)\)/gim, '<a href="$2" class="text-[#ec4899] underline max-w-full break-all" target="_blank">$1</a>');
+      text = text.replace(/^\- (.*$)/gim, '<li class="ml-4 list-disc break-words">$1</li>');
+      text = text.replace(/\n/g, '<br/>');
+      document.getElementById('md-output').innerHTML = text;
+    }
+
+    // Tool 24: Box Shadow
+    function updateShadow() {
+      const x = document.getElementById('shad-x').value;
+      const y = document.getElementById('shad-y').value;
+      const b = document.getElementById('shad-b').value;
+      const s = document.getElementById('shad-s').value;
+      const val = `${x}px ${y}px ${b}px ${s}px rgba(0,0,0,0.7)`;
+      const pr = document.getElementById('shadow-preview');
+      if (pr) pr.style.boxShadow = val;
+    }
+    function copyShadowCss() {
+      const x = document.getElementById('shad-x').value;
+      const y = document.getElementById('shad-y').value;
+      const b = document.getElementById('shad-b').value;
+      const s = document.getElementById('shad-s').value;
+      const css = `box-shadow: ${x}px ${y}px ${b}px ${s}px rgba(0,0,0,0.7);\n-webkit-box-shadow: ${x}px ${y}px ${b}px ${s}px rgba(0,0,0,0.7);`;
+      navigator.clipboard.writeText(css);
+      const btn = document.getElementById('btn-shad-copy');
+      btn.innerText = "COPIED!";
+      setTimeout(() => btn.innerText = "Copy CSS", 1500);
+    }
+    window.addEventListener('DOMContentLoaded', () => { setTimeout(updateShadow, 200); });
+
   </script>
   <script src="assets/js/script.js"></script>
 </body>
+
 </html>
