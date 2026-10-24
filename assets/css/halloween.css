@@ -1,0 +1,341 @@
+/* ====================================================
+   🎃 HALLOWEEN DECORATION SYSTEM — Masitha Portfolio
+   Active: October 24 – November 1
+   ==================================================== */
+
+/* --- Fog Layer --- */
+.hw-fog-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 220px;
+    pointer-events: none;
+    z-index: 9998;
+    overflow: hidden;
+}
+
+.hw-fog {
+    position: absolute;
+    bottom: -40px;
+    width: 250%;
+    height: 100%;
+    background: radial-gradient(ellipse 60% 80% at 50% 100%,
+            rgba(120, 50, 200, 0.12) 0%,
+            rgba(80, 20, 140, 0.08) 40%,
+            transparent 70%);
+    animation: hw-fog-drift 25s linear infinite;
+}
+
+.hw-fog:nth-child(2) {
+    background: radial-gradient(ellipse 70% 90% at 40% 100%,
+            rgba(200, 100, 10, 0.07) 0%,
+            rgba(140, 50, 5, 0.05) 40%,
+            transparent 70%);
+    animation: hw-fog-drift 35s linear infinite reverse;
+    animation-delay: -12s;
+}
+
+@keyframes hw-fog-drift {
+    0% {
+        transform: translateX(-50%);
+    }
+
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+/* --- Bats Container --- */
+.hw-bats-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9997;
+    overflow: hidden;
+}
+
+/* --- Individual Bat --- */
+.hw-bat {
+    position: absolute;
+    top: -60px;
+    font-size: 1.4rem;
+    opacity: 0;
+    animation: hw-bat-fly linear infinite;
+    filter: drop-shadow(0 0 6px rgba(200, 80, 255, 0.6));
+    transform-origin: center;
+}
+
+@keyframes hw-bat-fly {
+    0% {
+        transform: translateY(0px) translateX(0px) scaleX(1);
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 0.85;
+    }
+
+    20% {
+        transform: translateY(80px) translateX(-40px) scaleX(-1);
+    }
+
+    40% {
+        transform: translateY(160px) translateX(60px) scaleX(1);
+    }
+
+    60% {
+        transform: translateY(260px) translateX(-30px) scaleX(-1);
+    }
+
+    80% {
+        transform: translateY(370px) translateX(50px) scaleX(1);
+        opacity: 0.7;
+    }
+
+    95% {
+        opacity: 0.2;
+    }
+
+    100% {
+        transform: translateY(110vh) translateX(20px);
+        opacity: 0;
+    }
+}
+
+/* --- Falling Leaves / Ghosts --- */
+.hw-particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9996;
+    overflow: hidden;
+}
+
+.hw-particle {
+    position: absolute;
+    top: -40px;
+    font-size: 1.1rem;
+    opacity: 0;
+    animation: hw-fall linear infinite;
+}
+
+@keyframes hw-fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    8% {
+        opacity: 0.75;
+    }
+
+    50% {
+        transform: translateY(50vh) rotate(180deg) translateX(20px);
+    }
+
+    90% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg) translateX(-10px);
+        opacity: 0;
+    }
+}
+
+/* --- Pumpkin Banner / Corner --- */
+.hw-pumpkin-corner {
+    position: fixed;
+    bottom: 14px;
+    right: 18px;
+    font-size: 2.6rem;
+    z-index: 9999;
+    pointer-events: none;
+    filter: drop-shadow(0 0 14px rgba(249, 140, 30, 0.8));
+    animation: hw-pumpkin-breathe 3s ease-in-out infinite;
+}
+
+@keyframes hw-pumpkin-breathe {
+
+    0%,
+    100% {
+        transform: scale(1) translateY(0);
+        filter: drop-shadow(0 0 14px rgba(249, 140, 30, 0.8));
+    }
+
+    50% {
+        transform: scale(1.09) translateY(-4px);
+        filter: drop-shadow(0 0 22px rgba(249, 140, 30, 1));
+    }
+}
+
+/* --- Halloween Banner --- */
+#hw-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10000;
+    background: linear-gradient(90deg,
+            rgba(60, 10, 80, 0.95) 0%,
+            rgba(130, 40, 0, 0.95) 50%,
+            rgba(60, 10, 80, 0.95) 100%);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(249, 115, 22, 0.4);
+    padding: 7px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #fbbf24;
+    letter-spacing: 0.04em;
+    animation: hw-banner-glow 4s ease-in-out infinite;
+    user-select: none;
+}
+
+#hw-banner-close {
+    position: absolute;
+    right: 14px;
+    background: none;
+    border: none;
+    color: #f97316;
+    font-size: 1.1rem;
+    cursor: pointer;
+    pointer-events: all;
+    transition: transform 0.2s, color 0.2s;
+    line-height: 1;
+    padding: 0 4px;
+}
+
+#hw-banner-close:hover {
+    transform: scale(1.3);
+    color: #fff;
+}
+
+@keyframes hw-banner-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 2px 20px rgba(249, 115, 22, 0.25);
+    }
+
+    50% {
+        box-shadow: 0 2px 35px rgba(200, 60, 255, 0.3), 0 2px 20px rgba(249, 115, 22, 0.5);
+    }
+}
+
+#hw-banner-text {
+    animation: hw-text-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes hw-text-shimmer {
+
+    0%,
+    100% {
+        color: #fbbf24;
+    }
+
+    50% {
+        color: #f97316;
+    }
+}
+
+/* --- Spooky Moon --- */
+.hw-moon {
+    position: fixed;
+    top: 80px;
+    right: 24px;
+    font-size: 3rem;
+    z-index: 9995;
+    pointer-events: none;
+    filter: drop-shadow(0 0 18px rgba(255, 220, 80, 0.7));
+    animation: hw-moon-float 8s ease-in-out infinite;
+    opacity: 0.75;
+}
+
+@keyframes hw-moon-float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+/* --- Spider Web corners --- */
+.hw-web-tl,
+.hw-web-tr {
+    position: fixed;
+    top: 60px;
+    font-size: 5rem;
+    z-index: 9994;
+    pointer-events: none;
+    opacity: 0.35;
+    filter: drop-shadow(0 0 6px rgba(200, 100, 255, 0.4));
+    line-height: 1;
+}
+
+.hw-web-tl {
+    left: 0;
+    transform: scaleX(1);
+}
+
+.hw-web-tr {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+/* --- Offset nav when banner visible --- */
+body.hw-banner-active nav.fixed {
+    top: 38px !important;
+    transition: top 0.3s ease;
+}
+
+body.hw-banner-active #mobileMenu {
+    top: calc(73px + 38px) !important;
+}
+
+/* --- Glowing cursor during Halloween --- */
+body.hw-active .cursor-dot {
+    box-shadow: 0 0 12px 4px rgba(249, 115, 22, 0.7);
+}
+
+/* --- Responsive --- */
+@media (max-width: 640px) {
+    .hw-moon {
+        display: none;
+    }
+
+    .hw-web-tl,
+    .hw-web-tr {
+        font-size: 3.5rem;
+    }
+
+    #hw-banner {
+        font-size: 0.72rem;
+        padding: 6px 40px 6px 10px;
+    }
+
+    .hw-pumpkin-corner {
+        font-size: 2rem;
+        bottom: 10px;
+        right: 10px;
+    }
+
+    .hw-bat {
+        font-size: 1rem;
+    }
+}
