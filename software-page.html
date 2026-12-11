@@ -157,44 +157,6 @@
             id="githubRepoBtn" class="btn-outline"><i class="fab fa-github"></i> GitHub Repo</a>
         </div>
 
-        <!-- Windows Defender SmartScreen Notice -->
-        <div class="mt-12 p-6 rounded-2xl border" style="border-color: var(--border); background: var(--bg-elevated);">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-              style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">
-              <i class="fas fa-shield-halved text-base"></i>
-            </div>
-            <h3 class="font-bold text-lg">Windows SmartScreen Note (False Positive)</h3>
-          </div>
-
-          <p class="text-sm leading-relaxed" style="color: var(--muted);">
-            When launching the software for the first time, Windows Defender SmartScreen might show a warning message
-            saying <strong>"Windows protected your PC"</strong>. This is <strong>100% normal</strong> and is not a virus
-            or malware.
-          </p>
-
-          <div class="my-4 border rounded-xl overflow-hidden" style="border-color: var(--border); max-width: 450px;">
-            <img src="assets/img/smartscreen_warning.png" alt="Windows SmartScreen Warning Screen" class="w-full h-auto">
-          </div>
-
-          <h4 class="font-semibold text-sm mb-1 mt-4" style="color: var(--fg);">Why does this happen?</h4>
-          <p class="text-xs leading-relaxed mb-4" style="color: var(--muted);">
-            The PC Burner app and MSI installer are currently unsigned. Windows may show a SmartScreen warning until
-            more users download and run it. You can also verify the file against <code>SHA256SUMS.txt</code> on the
-            GitHub release page.
-          </p>
-
-          <h4 class="font-semibold text-sm mb-2" style="color: var(--fg);">How to run the installer safely:</h4>
-          <ol class="list-decimal pl-4 text-xs space-y-1.5" style="color: var(--muted);">
-            <li>Double-click the downloaded <strong>PCBurner-1.0.3-Setup.msi</strong> file.</li>
-            <li>In the blue popup window, click on the <strong
-                style="color: var(--fg); cursor: pointer; text-decoration: underline;">"More info"</strong> link under
-              the text.</li>
-            <li>A new button called <strong style="color: var(--accent);">"Run anyway"</strong> will appear at the
-              bottom right.</li>
-            <li>Click <strong style="color: var(--accent);">"Run anyway"</strong> to launch the application safely.</li>
-          </ol>
-        </div>
       </div>
 
       <div> <!-- Right Column Wrapper starts -->
@@ -329,11 +291,6 @@
                 <i class="fas fa-ellipsis text-xs"></i> Upcoming Roadmap
               </h4>
               <ul class="space-y-3 text-xs" style="color: var(--muted);">
-                <li class="flex items-start gap-3">
-                  <i class="fas fa-clock mt-1 text-blue-400 shrink-0"></i>
-                  <span><strong>Signed Installer:</strong> Code-signed MSI & executable to remove Windows SmartScreen
-                    warnings.</span>
-                </li>
                 <li class="flex items-start gap-3">
                   <i class="fas fa-clock mt-1 text-blue-400 shrink-0"></i>
                   <span><strong>Expanded GPU Support:</strong> Additional telemetry and tuning controls for AMD & Intel
