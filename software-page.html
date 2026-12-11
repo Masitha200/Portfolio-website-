@@ -399,6 +399,39 @@
             </div>
           </div>
         </div>
+
+        <!-- Mini FAQ Card -->
+        <div class="card p-8 mt-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <p class="text-sm font-mono uppercase tracking-widest" style="color: var(--accent);">Quick Answers</p>
+              <h2 class="font-display text-2xl font-bold mt-2">FAQ</h2>
+            </div>
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center"
+              style="background: rgba(249,115,22,0.15); color: var(--accent);">
+              <i class="fas fa-circle-question text-2xl"></i>
+            </div>
+          </div>
+
+          <div class="space-y-4 text-xs" style="color: var(--muted);">
+            <div>
+              <p class="font-semibold text-sm mb-1" style="color: var(--fg);">Do I need to install .NET 8 separately?</p>
+              <p class="leading-relaxed">No. Both the MSI installer and the portable ZIP build include the .NET 8 runtime.</p>
+            </div>
+            <div class="border-t pt-3" style="border-color: var(--border);">
+              <p class="font-semibold text-sm mb-1" style="color: var(--fg);">Why does it request Administrator permission?</p>
+              <p class="leading-relaxed">UAC elevation is required for low-level hardware sensor access, Intel PresentMon FPS capture, and NVIDIA tuning.</p>
+            </div>
+            <div class="border-t pt-3" style="border-color: var(--border);">
+              <p class="font-semibold text-sm mb-1" style="color: var(--fg);">Does the overlay work in every game?</p>
+              <p class="leading-relaxed">It works over windowed and borderless-fullscreen games. Exclusive fullscreen mode is not supported.</p>
+            </div>
+            <div class="border-t pt-3" style="border-color: var(--border);">
+              <p class="font-semibold text-sm mb-1" style="color: var(--fg);">Does it run synthetic benchmarks?</p>
+              <p class="leading-relaxed">No. PC Burner monitors hardware and records real gaming sessions to CSV rather than generating synthetic scores.</p>
+            </div>
+          </div>
+        </div>
       </div> <!-- Right Column Wrapper ends -->
   </main>
 
