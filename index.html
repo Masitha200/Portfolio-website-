@@ -137,13 +137,13 @@
     </div>
   </section>
 
-  <!-- Featured Case Study: CoreBurner X11 -->
+  <!-- Featured Case Study: PC Burner -->
   <section class="py-24 md:py-32 px-4 md:px-6 border-t" style="border-color: var(--border);">
     <div class="max-w-7xl mx-auto">
       <div class="mb-12">
         <span class="text-sm font-mono uppercase tracking-widest" style="color: var(--accent);">01 — FEATURED CASE
           STUDY</span>
-        <h2 class="font-display text-4xl md:text-5xl font-bold mt-2">Engineering CoreBurner X11</h2>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-2">Engineering PC Burner</h2>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-12 items-center">
@@ -170,16 +170,16 @@
             <!-- Telemetry Spec Chips grid -->
             <div class="grid grid-cols-3 gap-4">
               <div class="p-3 bg-stone-900/30 rounded-xl border border-stone-800 text-center">
-                <p class="text-xs text-stone-500 font-mono">CPU POLLING</p>
-                <p class="text-lg font-bold font-display mt-1" style="color: var(--accent);">0.25s</p>
+                <p class="text-xs text-stone-500 font-mono">FPS CAPTURE</p>
+                <p class="text-lg font-bold font-display mt-1" style="color: var(--accent);">PresentMon</p>
               </div>
               <div class="p-3 bg-stone-900/30 rounded-xl border border-stone-800 text-center">
                 <p class="text-xs text-stone-500 font-mono">APP ENGINE</p>
-                <p class="text-lg font-bold font-display mt-1" style="color: var(--accent);">PyQt5</p>
+                <p class="text-lg font-bold font-display mt-1" style="color: var(--accent);">.NET 8 / WPF</p>
               </div>
               <div class="p-3 bg-stone-900/30 rounded-xl border border-stone-800 text-center">
-                <p class="text-xs text-stone-500 font-mono">BUILD SIZE</p>
-                <p class="text-lg font-bold font-display mt-1" style="color: var(--accent);">32 MB</p>
+                <p class="text-xs text-stone-500 font-mono">INSTALLER</p>
+                <p class="text-lg font-bold font-display mt-1" style="color: var(--accent);">59.4 MB</p>
               </div>
             </div>
           </div>
@@ -188,11 +188,10 @@
         <!-- Details Column -->
         <div class="lg:col-span-6 space-y-6">
           <div>
-            <h3 class="font-display text-3xl font-bold leading-tight">System Telemetry & Performance Dashboard</h3>
+            <h3 class="font-display text-3xl font-bold leading-tight">Windows Hardware Monitor, Gaming Overlay & Session Recorder</h3>
             <p class="mt-4 text-base leading-relaxed" style="color: var(--muted);">
-              CoreBurner X11 was built to resolve a common problem for system enthusiasts: high-frequency hardware
-              profiling that doesn't tank game frame rates. It aggregates low-level graphics telemetry and processor
-              registers in real time.
+              PC Burner shows live CPU, GPU, memory, and storage metrics; displays selected readings over your game;
+              and records sensor and frame-rate data to CSV. Built with .NET 8 and WPF for real gaming sessions.
             </p>
           </div>
 
@@ -201,35 +200,34 @@
               <h4 class="text-xs font-mono uppercase tracking-wider" style="color: var(--accent);">The Architectural
                 Challenge</h4>
               <p class="text-xs mt-1 leading-relaxed" style="color: var(--muted);">
-                Running high-frequency (5Hz+) system hardware scans typically blocks UI draw calls on single-thread
-                programs. That means telemetry counters lag, causing sensor readings to stutter and skip key heat
-                spikes.
+                Capturing real-time FPS, 1% lows, and low-level hardware sensors simultaneously without interrupting
+                foreground games or losing overlay topmost positioning across monitors.
               </p>
             </div>
             <div>
               <h4 class="text-xs font-mono uppercase tracking-wider" style="color: var(--accent);">The Engineering
                 Solution</h4>
               <p class="text-xs mt-1 leading-relaxed" style="color: var(--muted);">
-                We decoupled sensor telemetry collection from PyQt5 repaint engines. Implementing a background caching
-                thread using non-blocking calls (via psutil and GPUtil) allowed telemetry stats to update at 0.25
-                seconds without dragging interface frames.
+                Built on .NET 8 and WPF with Intel PresentMon for accurate FPS and frame-time capture, LibreHardwareMonitor
+                for grouped sensor telemetry, CSV session recording, and optional NVIDIA fan/power-limit tuning.
               </p>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-4">
-            <span class="tag">Python</span>
-            <span class="tag">PyQt5</span>
-            <span class="tag">System Telemetry</span>
-            <span class="tag">PyInstaller</span>
+            <span class="tag">.NET 8</span>
+            <span class="tag">WPF</span>
+            <span class="tag">Intel PresentMon</span>
+            <span class="tag">Hardware Telemetry</span>
           </div>
 
           <div class="pt-6 flex flex-wrap gap-4 select-none">
-            <a href="software-page.html" class="btn-primary">
-              Explore Case Study <i class="fas fa-route"></i>
+            <a href="https://github.com/Masitha200/CoreBurner_Pc_Benchmark_Softwere/releases/download/v1.0.3/PCBurner-1.0.3-Setup.msi"
+              download="PCBurner-1.0.3-Setup.msi" class="btn-primary">
+              Download Setup (.msi) <i class="fas fa-download"></i>
             </a>
-            <a href="https://github.com/Masitha200/Portfolio-website-" target="_blank" class="btn-outline">
-              View Repository <i class="fab fa-github"></i>
+            <a href="software-page.html" class="btn-outline">
+              View Details <i class="fas fa-route"></i>
             </a>
           </div>
         </div>
