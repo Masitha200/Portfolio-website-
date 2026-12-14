@@ -1,0 +1,316 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LankaFlood Monitor — Sri Lanka River & 3D Flood Dashboard</title>
+    <meta name="description"
+        content="Bilingual Sri Lanka flood dashboard with official river gauge readings, live Open-Meteo river discharge and rainfall, area-by-area filtering, and a keyless MapLibre 3D map." />
+    <meta name="keywords"
+        content="Fleet-X, hotel booking Sri Lanka, travel website, rent villa Sri Lanka, resort booking platform, Sri Lanka rooms Netlify" />
+    <meta name="author" content="Masitha Bandara" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://masitha200.github.io/Portfolio-website-/lankastays-page.html" />
+    <meta property="og:title" content="LankaFlood Monitor — Sri Lanka River & 3D Flood Dashboard" />
+    <meta property="og:description"
+        content="Bilingual Sri Lanka flood dashboard with official river gauge readings, live Open-Meteo river discharge and rainfall, area-by-area filtering, and a keyless MapLibre 3D map." />
+    <meta property="og:image" content="https://masitha200.github.io/Portfolio-website-/img/fleetx_bg.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://masitha200.github.io/Portfolio-website-/lankastays-page.html" />
+    <meta property="twitter:title" content="LankaFlood Monitor — Sri Lanka River & 3D Flood Dashboard" />
+    <meta property="twitter:description"
+        content="Bilingual Sri Lanka flood dashboard with official river gauge readings, live Open-Meteo river discharge and rainfall, area-by-area filtering, and a keyless MapLibre 3D map." />
+    <meta property="twitter:image" content="https://masitha200.github.io/Portfolio-website-/img/fleetx_bg.png" />
+
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme') || 'dark';
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Override Theme Accents for Sand/Amber Holiday Aesthetic -->
+    <style>
+        :root[data-theme="dark"] {
+            --accent: #eab308;
+            --accent-hover: #facc15;
+        }
+
+        :root[data-theme="dark"] {
+            --accent: #d97706;
+            --accent-hover: #f59e0b;
+        }
+
+        /* Custom styles for specific elements to match new accent */
+        .btn-primary {
+            background-color: var(--accent) !important;
+            color: #1e1b18 !important;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover) !important;
+        }
+
+        .download-btn {
+            color: var(--accent) !important;
+            border-color: var(--accent) !important;
+        }
+
+        .download-btn:hover {
+            background-color: var(--accent) !important;
+            color: #1e1b18 !important;
+        }
+
+        input:focus {
+            border-color: var(--accent) !important;
+        }
+    </style>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body class="software-page">
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+    <div class="bg-grid"></div>
+    <div class="bg-blob blob-1" style="background: #f59e0b;"></div>
+    <div class="bg-blob blob-2" style="background: #f97316;"></div>
+    <div class="bg-blob blob-3" style="background: #d97706;"></div>
+
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b"
+        style="background: var(--bg-nav); border-color: var(--border);">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="font-display text-2xl font-bold"
+                style="color: var(--fg); text-decoration: none;">Masitha Bandara <span
+                    style="color: var(--accent);">.</span></a>
+            <a href="work.html" id="navBackWorkBtn" class="btn-outline">Back to Work</a>
+        </div>
+    </nav>
+
+    <main class="min-h-screen flex items-center justify-center px-6 py-32">
+        <div class="max-w-6xl w-full grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-start">
+            <div>
+                <div class="flex flex-col gap-6 mb-6">
+                    <div class="overflow-hidden rounded-2xl border" style="border-color: var(--border);">
+                        <img src="https://images.unsplash.com/photo-1547683905-f686c993aae5?w=1200&h=800&fit=crop" alt="Fleet-X Dashboard"
+                            class="w-full h-auto object-cover hover:scale-[1.02] transition-transform duration-700">
+                    </div>
+                </div>
+
+                <div class="prose prose-invert max-w-none">
+                    <h2 class="font-display text-3xl font-bold mb-4">Real-Time River &amp; 3D Flood Monitoring for Sri Lanka</h2>
+                    <p style="color: var(--muted);" class="leading-relaxed mb-6">
+                        LankaFlood Monitor is a bilingual Sri Lanka flood dashboard built to give communities, researchers, and emergency responders clear, area-by-area visibility into river levels and rainfall. It combines official river gauge readings (when published) with live Open-Meteo river discharge and rainfall data.</p><p style="color: var(--muted);" class="leading-relaxed">Designed with a <strong>zero-API-key architecture</strong>, the platform pairs a keyless MapLibre GL 3D map with fast area-by-area filtering and full English &amp; Sinhala language support.
+                    </p>
+                </div>
+
+                <div class="mt-8 space-y-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                            style="background: rgba(234,179,8,0.1); color: var(--accent);">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg font-display">Live River Discharge &amp; Rainfall</h3>
+                            <p class="text-sm mt-1 leading-relaxed" style="color: var(--muted);">
+                                Integrates official river gauge readings alongside live Open-Meteo river discharge and rainfall telemetry with area-by-area filtering across Sri Lanka.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                            style="background: rgba(234,179,8,0.1); color: var(--accent);">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg font-display">Keyless MapLibre 3D Map</h3>
+                            <p class="text-sm mt-1 leading-relaxed" style="color: var(--muted);">
+                                Interactive 3D terrain and river-basin visualization powered by MapLibre GL JS without requiring any proprietary map API keys.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                            style="background: rgba(234,179,8,0.1); color: var(--accent);">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg font-display">Bilingual (English &amp; Sinhala)</h3>
+                            <p class="text-sm mt-1 leading-relaxed" style="color: var(--muted);">
+                                Accessible dark-themed UI with Noto Sans Sinhala typography and instant language switching for local communities.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sticky top-32 flex flex-col gap-6">
+                <div class="p-6 lg:p-8 rounded-2xl border"
+                    style="background: var(--bg-elevated); border-color: var(--border);">
+                    <div class="mb-8">
+                        <span class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent);">Project
+                            Brief</span>
+                        <h1 class="font-display text-3xl font-bold mt-2">LankaFlood Monitor</h1>
+                        <p class="text-sm mt-3 leading-relaxed" style="color: var(--muted);">
+                            Sri Lanka area-by-area river gauge, Open-Meteo discharge, and 3D flood monitoring dashboard.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between items-center py-3 border-b"
+                            style="border-color: var(--border);">
+                            <span class="text-sm" style="color: var(--muted);">Role</span>
+                            <span class="font-mono text-sm">Full-Stack Developer</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b"
+                            style="border-color: var(--border);">
+                            <span class="text-sm" style="color: var(--muted);">Timeline</span>
+                            <span class="font-mono text-sm">2026</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b"
+                            style="border-color: var(--border);">
+                            <span class="text-sm" style="color: var(--muted);">Platform</span>
+                            <span class="font-mono text-sm">Web Dashboard</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b"
+                            style="border-color: var(--border);">
+                            <span class="text-sm" style="color: var(--muted);">Status</span>
+                            <span class="font-mono text-sm text-green-500">Live</span>
+                        </div>
+                    </div>
+
+                    <a href="https://floodmonitor-three.vercel.app/" target="_blank"
+                        class="download-btn w-full justify-center flex items-center gap-2 mb-4">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>Visit Live Platform</span>
+                    </a>
+                </div>
+
+                <div class="p-6 rounded-2xl border"
+                    style="background: var(--bg-elevated); border-color: var(--border);">
+                    <h3 class="font-display font-bold mb-4">Core Technology Stack</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag flex items-center gap-1.5">
+                            <img src="https://cdn.simpleicons.org/supabase/3ECF8E" style="width: 14px; height: 14px;"
+                                alt="Supabase"> Supabase Backend
+                        </span>
+                        <span class="tag flex items-center gap-1.5">
+                            <img src="https://cdn.simpleicons.org/vercel/white" style="width: 14px; height: 14px;"
+                                alt="Vercel"> Vercel Hosting
+                        </span>
+                        <span class="tag">HTML5/CSS3</span>
+                        <span class="tag">JavaScript (ES6)</span>
+                        <span class="tag">Tailwind / Custom CSS</span>
+                        <span class="tag">Figma</span>
+                        <span class="tag">Animations</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+      <footer class="border-t pt-16 pb-10 px-6 mt-16" style="border-color: var(--border); background: var(--bg-elevated);">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b" style="border-color: var(--border);">
+        <div class="lg:col-span-1 space-y-4">
+          <a href="index.html" class="font-display text-2xl font-bold tracking-tight inline-block" style="color: var(--fg);">
+            Masitha<span style="color: var(--accent);">.</span>
+          </a>
+          <p class="text-sm leading-relaxed" style="color: var(--muted);">
+            Creative developer &amp; systems engineer based in Sri Lanka, crafting high-performance desktop utilities,
+            modern Web Dashboards, and clean UI/UX experiences.
+          </p>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-mono"
+            style="border-color: var(--border); background: var(--bg); color: var(--fg);">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            Available for projects
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-widest mb-4" style="color: var(--accent);">Navigation</h4>
+          <ul class="space-y-2.5 text-sm" style="color: var(--muted);">
+            <li><a href="index.html" class="hover:text-orange-400 transition-colors">Home</a></li>
+            <li><a href="work.html" class="hover:text-orange-400 transition-colors">Selected Work</a></li>
+            <li><a href="about.html" class="hover:text-orange-400 transition-colors">About Me</a></li>
+            <li><a href="services.html" class="hover:text-orange-400 transition-colors">Services</a></li>
+            <li><a href="experience.html" class="hover:text-orange-400 transition-colors">Experience</a></li>
+            <li><a href="contact.html" class="hover:text-orange-400 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-widest mb-4" style="color: var(--accent);">Featured Software</h4>
+          <ul class="space-y-2.5 text-sm" style="color: var(--muted);">
+            <li><a href="software-page.html" class="hover:text-orange-400 transition-colors">PC Burner</a></li>
+            <li><a href="aetherpdf-page.html" class="hover:text-orange-400 transition-colors">AetherPDF</a></li>
+            <li><a href="lms-page.html" class="hover:text-orange-400 transition-colors">AthenaLMS</a></li>
+            <li><a href="lankastays-page.html" class="hover:text-orange-400 transition-colors">LankaStay</a></li>
+            <li><a href="floodmonitor-page.html" class="hover:text-orange-400 transition-colors">FleetX</a></li>
+            <li><a href="studyapp-page.html" class="hover:text-orange-400 transition-colors">Study Management</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-widest mb-4" style="color: var(--accent);">Connect</h4>
+          <p class="text-sm mb-4" style="color: var(--muted);">
+            Have a project in mind or want to collaborate? Let's build something great.
+          </p>
+          <div class="flex items-center gap-3 mb-5">
+            <a href="https://github.com/Masitha200" target="_blank" rel="noopener" aria-label="GitHub"
+              class="w-10 h-10 rounded-xl border flex items-center justify-center hover:border-orange-500/50 transition-colors"
+              style="border-color: var(--border); background: var(--bg); color: var(--fg);">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="contact.html" aria-label="Contact"
+              class="w-10 h-10 rounded-xl border flex items-center justify-center hover:border-orange-500/50 transition-colors"
+              style="border-color: var(--border); background: var(--bg); color: var(--fg);">
+              <i class="fas fa-envelope"></i>
+            </a>
+            <a href="research.html" aria-label="Research"
+              class="w-10 h-10 rounded-xl border flex items-center justify-center hover:border-orange-500/50 transition-colors"
+              style="border-color: var(--border); background: var(--bg); color: var(--fg);">
+              <i class="fas fa-flask"></i>
+            </a>
+          </div>
+          <a href="contact.html" class="btn-primary text-xs py-2.5 px-4 inline-flex items-center gap-2">
+            Get in Touch <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="color: var(--muted);">
+        <p>&copy; 2026 Masitha Bandara. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="tutorials.html" class="hover:text-orange-400 transition-colors">Tutorials</a>
+          <a href="news.html" class="hover:text-orange-400 transition-colors">News</a>
+          <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;"
+            class="hover:text-orange-400 transition-colors inline-flex items-center gap-1.5">
+            Back to top <i class="fas fa-arrow-up"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/script.js"></script>
+</body>
+
+</html>
